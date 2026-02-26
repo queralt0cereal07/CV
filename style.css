@@ -1,0 +1,359 @@
+/* =========================
+   RESET I BASE
+========================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  min-height: 100vh;
+  font-family: Helvetica, Arial, sans-serif;
+  transition: all 0.5s ease;
+}
+
+/* =========================
+   TÍTOL
+========================= */
+.title-block {
+  position: fixed;
+  top: 50px;
+  right: 70px;
+}
+.title-block h1 {
+  font-size: 7rem;
+  font-weight: bold;
+  line-height: 1;
+}
+.title-block h1 span {
+  display: block;
+  text-align: right;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.layout {
+  display: flex;
+  min-height: 100vh;
+  padding: 60px;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  position: fixed;
+  top: 150px;
+  left: 50px;
+}
+.nav-group {
+  position: relative;
+  transition: opacity 0.3s ease;
+}
+.nav-group.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.nav-item {
+  font-weight: bold;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* =========================
+   BOMBOLLES LATERAL
+========================= */
+
+.nav-bubble {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 30px; /* padding uniforme: mateix marge horitzontal i vertical */
+  border-radius: 8px;
+  font-size: 1.1rem;
+  height: 1.6;
+  width: 500px;
+  height: auto; /* s’adapta al contingut */
+  z-index: 10;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* text alineat a dalt */
+  align-items: flex-start;      /* text alineat a l’esquerra amb marge uniforme */
+
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+.nav-bubble.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.nav-bubble ul {
+  padding-left: 25px;
+}
+.nav-bubble li {
+  margin-bottom: 6px;
+}
+
+/* =========================
+   BOTTOM ZONE
+========================= */
+.bottom-zone {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  gap: 60px;
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+.text-block {
+  width: 360px;
+}
+.text-title {
+  margin-bottom: 5px;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.sobre-mi-text {
+  font-size: 0.9rem;
+  text-align: justify;
+  line-height: 1.5;
+}
+
+/* =========================
+   ICONES
+========================= */
+.icons {
+  display: flex;
+  gap: 40px;
+  margin-top: 15px;
+}
+.icon-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 60px;
+  position: relative;
+  transition: opacity 0.3s ease;
+}
+.icon-wrapper.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s ease;
+}
+.icon-btn:hover {
+  transform: scale(1.1);
+}
+.icon-btn.active {
+  transform: scale(1.15);
+}
+.icon-btn img,
+.icon-wrapper a img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+.icon-info {
+  position: absolute;
+  top: 50px;
+  left: 0;
+  width: 200px;
+  font-size: 1rem;
+  font-weight: normal;
+  text-align: left;
+  white-space: normal;
+  background: transparent;
+}
+
+/* =========================
+   FOTO CV
+========================= */
+.image-block {
+  width: 330px;
+  height: 420px;
+  overflow: hidden;
+}
+.image-block img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================
+   MODES BOTONS
+========================= */
+.modes {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+.mode-btn {
+  padding: 8px 12px;
+  border: 2px solid;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+.mode-btn:hover {
+  transform: scale(1.05);
+}
+
+/* =========================
+   COLORS SEGONS MODE
+========================= */
+body.normal-mode {
+  background: white;
+  color: black;
+}
+body.normal-mode .mode-btn {
+  border-color: #333;
+  color: #333;
+}
+body.dark-mode {
+  background: #0a1f44;
+  color: #a0d2ff;
+}
+body.dark-mode .title-block h1 {
+  color: #a0d2ff;
+}
+body.dark-mode .mode-btn {
+  border-color: #a0d2ff;
+  color: #a0d2ff;
+}
+body.dark-mode .nav-bubble {
+  background: rgba(160, 210, 255, 0.9);
+  color: #0a1f44;
+}
+
+/* Colorful mode random */
+.color-yellow { background-color: #FFF6B3; color: #B38B00; }
+.color-green  { background-color: #CFF5D2; color: #1F7A3F; }
+.color-purple { background-color: #E6D6FF; color: #6A3FB5; }
+.color-pink   { background-color: #ffc0cb; color: #800040; }
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 1024px) {
+  /* Layout passa a columna */
+  .layout {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  /* Sidebar passa a horitzontal i més petit */
+  .sidebar {
+    position: relative;
+    top: auto;
+    left: auto;
+    flex-direction: row;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .nav-group {
+    gap: 10px;
+  }
+
+  .nav-bubble {
+    position: absolute;
+    top: 30px;
+    left: center;
+    transform: translateX(-50%);
+    width: 400%;
+    max-width: 300px;
+  }
+
+  /* Header més petit */
+  .title-block {
+    position: relative;
+    top: auto;
+    right: auto;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .title-block h1 {
+    font-size: 4rem;
+  }
+
+  .title-block h1 span {
+    text-align: center;
+  }
+
+  /* Bottom zone passa a columna */
+  .bottom-zone {
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .content {
+    margin-bottom: 0;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .text-block {
+    width: 90%;
+  }
+
+  .icons {
+    justify-content: center;
+  }
+
+  .image-block {
+    width: 80%;
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .title-block h1 {
+    font-size: 3rem;
+  }
+
+  .nav-item {
+    font-size: 1.2rem;
+  }
+
+  .icon-wrapper {
+    width: 50px;
+  }
+
+  .icon-btn img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .mode-btn {
+    font-size: 0.8rem;
+    padding: 6px 10px;
+  }
+}
